@@ -28,6 +28,7 @@ Each data structure supports its core operations, searching, traversal and memor
 
 ## Project Structure
 
+```text
 DSA-LAB/
 │
 ├── include/
@@ -45,7 +46,9 @@ DSA-LAB/
 ├── docs/
 │   └── complexity_analysis.md
 │
+├── CMakeLists.txt
 └── README.md
+```
 
 ## Technologies Used
 
@@ -61,19 +64,27 @@ A C++17-compatible compiler is required.
 
 From the project root directory:
 
+```bash
 g++ -std=c++17 examples/demo.cpp -o demo
+```
 
 ### Run the demonstration
 
+```bash
 ./demo
+```
 
 ### Compile the unit tests
 
-g++ -std=c++17 tests/test_data_structures.cpp -o tests
+```bash
+g++ -std=c++17 tests/test_data_structures.cpp -o unit_tests
+```
 
 ### Run the unit tests
 
-./tests
+```bash
+./unit_tests
+```
 
 ## Unit Testing
 
@@ -94,13 +105,13 @@ All four test suites passed successfully during testing.
 
 The time and space complexity of each data structure is documented in:
 
-docs/complexity_analysis.md
+`docs/complexity_analysis.md`
 
 ## Memory Management
 
 All nodes are dynamically allocated and deallocated appropriately.
 
-Destructors call clear() to release remaining nodes. Copying is disabled to prevent unsafe sharing of raw pointers.
+Destructors call `clear()` to release remaining nodes. Copying is disabled to prevent unsafe sharing of raw pointers.
 
 ## Author
 
@@ -109,3 +120,4 @@ Rudrakshi Patel
 ## License
 
 This project is available for educational and learning purposes.
+```
