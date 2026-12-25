@@ -32,7 +32,10 @@ public:
         clear();
     }
 
-    // Add element at the rear
+    // Prevent unsafe copying
+    Queue(const Queue&) = delete;
+    Queue& operator=(const Queue&) = delete;
+
     void enqueue(int value) {
         Node* newNode = new Node(value);
 
@@ -46,10 +49,8 @@ public:
         count++;
     }
 
-    // Remove element from the front
     void dequeue() {
         if (frontNode == nullptr) {
-            cout << "Queue is empty\n";
             return;
         }
 
@@ -64,18 +65,15 @@ public:
         count--;
     }
 
-    // View the front element
-    int peek() const {
+    int peek() {
         if (frontNode == nullptr) {
-            cout << "Queue is empty\n";
             return -1;
         }
 
         return frontNode->data;
     }
 
-    // Search for an element
-    bool search(int value) const {
+    bool search(int value) {
         Node* temp = frontNode;
 
         while (temp != nullptr) {
@@ -89,8 +87,7 @@ public:
         return false;
     }
 
-    // Display queue from front to rear
-    void display() const {
+    void display() {
         Node* temp = frontNode;
 
         while (temp != nullptr) {
@@ -101,15 +98,6 @@ public:
         cout << "NULL\n";
     }
 
-    bool isEmpty() const {
-        return frontNode == nullptr;
-    }
-
-    int size() const {
-        return count;
-    }
-
-    // Release all allocated memory
     void clear() {
         while (frontNode != nullptr) {
             Node* temp = frontNode;
@@ -119,6 +107,14 @@ public:
 
         rearNode = nullptr;
         count = 0;
+    }
+
+    int size() {
+        return count;
+    }
+
+    bool isEmpty() {
+        return frontNode == nullptr;
     }
 };
 

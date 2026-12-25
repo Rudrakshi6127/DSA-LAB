@@ -34,26 +34,10 @@ public:
         clear();
     }
 
-    void clear() {
-        while (head != nullptr) {
-            Node* temp = head;
-            head = head->next;
-            delete temp;
-        }
+    // Prevent unsafe copying
+    DoublyLinkedList(const DoublyLinkedList&) = delete;
+    DoublyLinkedList& operator=(const DoublyLinkedList&) = delete;
 
-        tail = nullptr;
-        count = 0;
-    }
-
-    int size() const {
-        return count;
-    }
-
-    bool isEmpty() const {
-        return head == nullptr;
-    }
-
-    // Insert at beginning
     void insertAtBeginning(int value) {
         Node* newNode = new Node(value);
 
@@ -68,7 +52,6 @@ public:
         count++;
     }
 
-    // Insert at end
     void insertAtEnd(int value) {
         Node* newNode = new Node(value);
 
@@ -83,7 +66,6 @@ public:
         count++;
     }
 
-    // Insert at position (0-based)
     void insertAtPosition(int value, int position) {
         if (position < 0 || position > count) {
             cout << "Invalid position\n";
@@ -107,56 +89,51 @@ public:
         }
 
         Node* newNode = new Node(value);
-
-        newNode->next = temp;
         newNode->prev = temp->prev;
+        newNode->next = temp;
+
         temp->prev->next = newNode;
         temp->prev = newNode;
 
         count++;
     }
 
-    // Delete from beginning
     void deleteFromBeginning() {
         if (head == nullptr) {
-            cout << "List is empty\n";
             return;
         }
 
         Node* temp = head;
         head = head->next;
 
-        if (head == nullptr) {
-            tail = nullptr;
-        } else {
+        if (head != nullptr) {
             head->prev = nullptr;
+        } else {
+            tail = nullptr;
         }
 
         delete temp;
         count--;
     }
 
-    // Delete from end
     void deleteFromEnd() {
         if (tail == nullptr) {
-            cout << "List is empty\n";
             return;
         }
 
         Node* temp = tail;
         tail = tail->prev;
 
-        if (tail == nullptr) {
-            head = nullptr;
-        } else {
+        if (tail != nullptr) {
             tail->next = nullptr;
+        } else {
+            head = nullptr;
         }
 
         delete temp;
         count--;
     }
 
-    // Delete at position (0-based)
     void deleteAtPosition(int position) {
         if (position < 0 || position >= count) {
             cout << "Invalid position\n";
@@ -186,8 +163,7 @@ public:
         count--;
     }
 
-    // Search
-    bool search(int value) const {
+    bool search(int value) {
         Node* temp = head;
 
         while (temp != nullptr) {
@@ -201,8 +177,7 @@ public:
         return false;
     }
 
-    // Forward traversal
-    void displayForward() const {
+    void displayForward() {
         Node* temp = head;
 
         while (temp != nullptr) {
@@ -213,8 +188,7 @@ public:
         cout << "NULL\n";
     }
 
-    // Backward traversal
-    void displayBackward() const {
+    void displayBackward() {
         Node* temp = tail;
 
         while (temp != nullptr) {
@@ -223,6 +197,25 @@ public:
         }
 
         cout << "NULL\n";
+    }
+
+    void clear() {
+        while (head != nullptr) {
+            Node* temp = head;
+            head = head->next;
+            delete temp;
+        }
+
+        tail = nullptr;
+        count = 0;
+    }
+
+    int size() {
+        return count;
+    }
+
+    bool isEmpty() {
+        return head == nullptr;
     }
 };
 

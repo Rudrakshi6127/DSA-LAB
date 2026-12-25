@@ -30,42 +30,37 @@ public:
         clear();
     }
 
-    // Push an element onto the stack
+    // Prevent unsafe copying
+    Stack(const Stack&) = delete;
+    Stack& operator=(const Stack&) = delete;
+
     void push(int value) {
         Node* newNode = new Node(value);
-
         newNode->next = topNode;
         topNode = newNode;
-
         count++;
     }
 
-    // Remove the top element
     void pop() {
         if (topNode == nullptr) {
-            cout << "Stack is empty\n";
             return;
         }
 
         Node* temp = topNode;
         topNode = topNode->next;
-
         delete temp;
         count--;
     }
 
-    // Return the top element
-    int peek() const {
+    int peek() {
         if (topNode == nullptr) {
-            cout << "Stack is empty\n";
             return -1;
         }
 
         return topNode->data;
     }
 
-    // Search for an element
-    bool search(int value) const {
+    bool search(int value) {
         Node* temp = topNode;
 
         while (temp != nullptr) {
@@ -79,8 +74,7 @@ public:
         return false;
     }
 
-    // Display stack from top to bottom
-    void display() const {
+    void display() {
         Node* temp = topNode;
 
         while (temp != nullptr) {
@@ -91,15 +85,6 @@ public:
         cout << "NULL\n";
     }
 
-    bool isEmpty() const {
-        return topNode == nullptr;
-    }
-
-    int size() const {
-        return count;
-    }
-
-    // Release all allocated memory
     void clear() {
         while (topNode != nullptr) {
             Node* temp = topNode;
@@ -108,6 +93,14 @@ public:
         }
 
         count = 0;
+    }
+
+    int size() {
+        return count;
+    }
+
+    bool isEmpty() {
+        return topNode == nullptr;
     }
 };
 

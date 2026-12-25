@@ -30,34 +30,17 @@ public:
         clear();
     }
 
-    void clear() {
-        while (head != nullptr) {
-            Node* temp = head;
-            head = head->next;
-            delete temp;
-        }
-        count = 0;
-    }
+    // Prevent unsafe copying
+    SinglyLinkedList(const SinglyLinkedList&) = delete;
+    SinglyLinkedList& operator=(const SinglyLinkedList&) = delete;
 
-    int size() const {
-        return count;
-    }
-
-    bool isEmpty() const {
-        return head == nullptr;
-    }
-
-    // Insert a node at the beginning
     void insertAtBeginning(int value) {
         Node* newNode = new Node(value);
-
         newNode->next = head;
         head = newNode;
-
         count++;
     }
 
-    // Insert a node at the end
     void insertAtEnd(int value) {
         Node* newNode = new Node(value);
 
@@ -76,7 +59,6 @@ public:
         count++;
     }
 
-    // Insert a node at a given position (0-based)
     void insertAtPosition(int value, int position) {
         if (position < 0 || position > count) {
             cout << "Invalid position\n";
@@ -97,12 +79,67 @@ public:
         Node* newNode = new Node(value);
         newNode->next = temp->next;
         temp->next = newNode;
-
         count++;
     }
 
-    // Search for a value
-    bool search(int value) const {
+    void deleteFromBeginning() {
+        if (head == nullptr) {
+            return;
+        }
+
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+        count--;
+    }
+
+    void deleteFromEnd() {
+        if (head == nullptr) {
+            return;
+        }
+
+        if (head->next == nullptr) {
+            delete head;
+            head = nullptr;
+            count--;
+            return;
+        }
+
+        Node* temp = head;
+
+        while (temp->next->next != nullptr) {
+            temp = temp->next;
+        }
+
+        delete temp->next;
+        temp->next = nullptr;
+        count--;
+    }
+
+    void deleteAtPosition(int position) {
+        if (position < 0 || position >= count) {
+            cout << "Invalid position\n";
+            return;
+        }
+
+        if (position == 0) {
+            deleteFromBeginning();
+            return;
+        }
+
+        Node* temp = head;
+
+        for (int i = 0; i < position - 1; i++) {
+            temp = temp->next;
+        }
+
+        Node* nodeToDelete = temp->next;
+        temp->next = nodeToDelete->next;
+        delete nodeToDelete;
+        count--;
+    }
+
+    bool search(int value) {
         Node* temp = head;
 
         while (temp != nullptr) {
@@ -116,8 +153,7 @@ public:
         return false;
     }
 
-    // Display all nodes
-    void display() const {
+    void display() {
         Node* temp = head;
 
         while (temp != nullptr) {
@@ -128,7 +164,23 @@ public:
         cout << "NULL\n";
     }
 
+    void clear() {
+        while (head != nullptr) {
+            Node* temp = head;
+            head = head->next;
+            delete temp;
+        }
 
+        count = 0;
+    }
+
+    int size() {
+        return count;
+    }
+
+    bool isEmpty() {
+        return head == nullptr;
+    }
 };
 
 #endif
