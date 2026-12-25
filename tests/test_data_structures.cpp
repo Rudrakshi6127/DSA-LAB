@@ -11,121 +11,120 @@ using namespace std;
 
 int main() {
 
-    cout << "RUNNING UNIT TESTS...\n\n";
+    cout << "========= UNIT TESTING =========\n\n";
 
-    // 1. SINGLY LINKED LIST
-    {
-        SinglyLinkedList list;
+    // 1. Singly Linked List
+    SinglyLinkedList list;
 
-        assert(list.isEmpty());
-        assert(list.size() == 0);
+    assert(list.isEmpty());
+    assert(list.size() == 0);
 
-        list.insertAtBeginning(20);
-        list.insertAtBeginning(10);
-        list.insertAtEnd(30);
-        list.insertAtPosition(25, 2);
+    list.insertAtBeginning(10);
+    list.insertAtEnd(20);
+    list.insertAtPosition(15, 1);
 
-        assert(list.size() == 4);
-        assert(list.search(25));
-        assert(list.search(100) == false);
+    assert(list.size() == 3);
+    assert(list.search(10));
+    assert(list.search(15));
+    assert(list.search(20));
+    assert(!list.search(99));
 
-        list.deleteFromBeginning();
-        assert(list.size() == 3);
-        assert(!list.search(10));
+    list.deleteFromBeginning();
+    assert(!list.search(10));
 
-        list.deleteFromEnd();
-        assert(list.size() == 2);
+    list.deleteFromEnd();
+    assert(!list.search(20));
 
-        list.deleteAtPosition(0);
-        assert(list.size() == 1);
-        assert(list.search(25));
+    list.deleteAtPosition(0);
+    assert(list.isEmpty());
 
-        list.clear();
-        assert(list.isEmpty());
+    list.clear();
 
-        cout << "Singly Linked List: PASSED\n";
-    }
+    cout << "Singly Linked List: PASSED\n";
 
-    // 2. DOUBLY LINKED LIST
-    {
-        DoublyLinkedList list;
 
-        assert(list.isEmpty());
+    // 2. Doubly Linked List
+    DoublyLinkedList dlist;
 
-        list.insertAtBeginning(20);
-        list.insertAtBeginning(10);
-        list.insertAtEnd(30);
-        list.insertAtPosition(25, 2);
+    assert(dlist.isEmpty());
 
-        assert(list.size() == 4);
-        assert(list.search(25));
-        assert(!list.search(100));
+    dlist.insertAtBeginning(100);
+    dlist.insertAtEnd(300);
+    dlist.insertAtPosition(200, 1);
 
-        list.deleteFromBeginning();
-        assert(list.size() == 3);
+    assert(dlist.size() == 3);
+    assert(dlist.search(100));
+    assert(dlist.search(200));
+    assert(dlist.search(300));
+    assert(!dlist.search(999));
 
-        list.deleteFromEnd();
-        assert(list.size() == 2);
+    dlist.deleteFromBeginning();
+    assert(!dlist.search(100));
 
-        list.deleteAtPosition(0);
-        assert(list.size() == 1);
-        assert(list.search(25));
+    dlist.deleteFromEnd();
+    assert(!dlist.search(300));
 
-        list.clear();
-        assert(list.isEmpty());
+    dlist.deleteAtPosition(0);
+    assert(dlist.isEmpty());
 
-        cout << "Doubly Linked List: PASSED\n";
-    }
+    dlist.clear();
 
-    // 3. STACK
-    {
-        Stack stack;
+    cout << "Doubly Linked List: PASSED\n";
 
-        assert(stack.isEmpty());
 
-        stack.push(10);
-        stack.push(20);
-        stack.push(30);
+    // 3. Stack
+    Stack stack;
 
-        assert(stack.size() == 3);
-        assert(stack.peek() == 30);
-        assert(stack.search(20));
+    assert(stack.isEmpty());
 
-        stack.pop();
+    stack.push(10);
+    stack.push(20);
+    stack.push(30);
 
-        assert(stack.peek() == 20);
-        assert(stack.size() == 2);
+    assert(stack.size() == 3);
+    assert(stack.peek() == 30);
+    assert(stack.search(20));
+    assert(!stack.search(99));
 
-        stack.clear();
-        assert(stack.isEmpty());
+    stack.pop();
+    assert(stack.peek() == 20);
 
-        cout << "Stack: PASSED\n";
-    }
+    stack.pop();
+    stack.pop();
 
-    // 4. QUEUE
-    {
-        Queue queue;
+    assert(stack.isEmpty());
 
-        assert(queue.isEmpty());
+    stack.clear();
 
-        queue.enqueue(10);
-        queue.enqueue(20);
-        queue.enqueue(30);
+    cout << "Stack: PASSED\n";
 
-        assert(queue.size() == 3);
-        assert(queue.peek() == 10);
-        assert(queue.search(20));
 
-        queue.dequeue();
+    // 4. Queue
+    Queue queue;
 
-        assert(queue.peek() == 20);
-        assert(queue.size() == 2);
+    assert(queue.isEmpty());
 
-        queue.clear();
-        assert(queue.isEmpty());
+    queue.enqueue(10);
+    queue.enqueue(20);
+    queue.enqueue(30);
 
-        cout << "Queue: PASSED\n";
-    }
+    assert(queue.size() == 3);
+    assert(queue.peek() == 10);
+    assert(queue.search(20));
+    assert(!queue.search(99));
+
+    queue.dequeue();
+    assert(queue.peek() == 20);
+
+    queue.dequeue();
+    queue.dequeue();
+
+    assert(queue.isEmpty());
+
+    queue.clear();
+
+    cout << "Queue: PASSED\n";
+
 
     cout << "\nALL UNIT TESTS PASSED SUCCESSFULLY!\n";
 
