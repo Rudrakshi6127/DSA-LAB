@@ -101,6 +101,33 @@ public:
         count++;
     }
 
+    // Search for a value
+    bool search(int value) const {
+        Node* temp = head;
+
+        while (temp != nullptr) {
+            if (temp->data == value) {
+                return true;
+            }
+
+            temp = temp->next;
+        }
+
+        return false;
+    }
+
+    // Display all nodes
+    void display() const {
+        Node* temp = head;
+
+        while (temp != nullptr) {
+            cout << temp->data << " -> ";
+            temp = temp->next;
+        }
+
+        cout << "NULL\n";
+    }
+
 
 };
 
