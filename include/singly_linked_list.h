@@ -47,6 +47,61 @@ public:
         return head == nullptr;
     }
 
+    // Insert a node at the beginning
+    void insertAtBeginning(int value) {
+        Node* newNode = new Node(value);
+
+        newNode->next = head;
+        head = newNode;
+
+        count++;
+    }
+
+    // Insert a node at the end
+    void insertAtEnd(int value) {
+        Node* newNode = new Node(value);
+
+        if (head == nullptr) {
+            head = newNode;
+        } else {
+            Node* temp = head;
+
+            while (temp->next != nullptr) {
+                temp = temp->next;
+            }
+
+            temp->next = newNode;
+        }
+
+        count++;
+    }
+
+    // Insert a node at a given position (0-based)
+    void insertAtPosition(int value, int position) {
+        if (position < 0 || position > count) {
+            cout << "Invalid position\n";
+            return;
+        }
+
+        if (position == 0) {
+            insertAtBeginning(value);
+            return;
+        }
+
+        Node* temp = head;
+
+        for (int i = 0; i < position - 1; i++) {
+            temp = temp->next;
+        }
+
+        Node* newNode = new Node(value);
+        newNode->next = temp->next;
+        temp->next = newNode;
+
+        count++;
+    }
+
+
 };
 
 #endif
